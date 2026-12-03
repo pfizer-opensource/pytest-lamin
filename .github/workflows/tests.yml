@@ -59,12 +59,12 @@ jobs:
 
     steps:
     - name: Check out the repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
 
@@ -88,7 +88,7 @@ jobs:
         just update-lamindb
 
     - name: Cache LaminDB databases for tests
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: .pytest_lamin/cache
         key: ${{ runner.os }}-${{ matrix.python-version }}-${{ matrix.lamindb }}-lamindb-${{ hashFiles('uv.lock') }}
@@ -104,12 +104,12 @@ jobs:
 
     steps:
     - name: Check out the repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         persist-credentials: false
 
     - name: Set up Python 3.12
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: "3.12"
 
