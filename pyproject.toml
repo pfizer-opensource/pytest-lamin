@@ -86,6 +86,8 @@ docs = [
 
 [tool.uv]
 default-groups = ["dev", "docs"]
+prerelease = "disallow"
+prerelease-package = { sphinx-basic-ng = "if-necessary" }
 
 [tool.ruff]
 exclude = ["src/pytest_lamin/_version.py"]
