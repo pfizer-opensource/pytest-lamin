@@ -19,6 +19,12 @@ resolution-markers = [
     "python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[options]
+prerelease-mode = "disallow"
+
+[options.prerelease-package]
+sphinx-basic-ng = "if-necessary"
+
 [[package]]
 name = "accessible-pygments"
 version = "0.0.5"
@@ -319,16 +325,16 @@ wheels = [
 
 [[package]]
 name = "bionty"
-version = "2.5.0"
+version = "2.5.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "lamindb-core" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e9/13/70f722880832644c7e2572c0caf046e83af2a918fdc2f4d6e4c328000c32/bionty-2.5.0.tar.gz", hash = "sha256:e87788b41c68fb4399f81837d7d6f7700d75abe817332b6b8c54a5b983889fd9", size = 85102, upload-time = "2026-09-15T07:22:41.785Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/f7/5e77257cf84c699a906d6c647f658379fdd38bfb93c4644452ff39a43593/bionty-2.5.2.tar.gz", hash = "sha256:b9639fbf8e8dd8eecb820d7c2495c896bb842ff3639261b697b9ead698bae295", size = 99043, upload-time = "2026-10-03T06:15:36.976Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a9/7c/be4214af18bdcb3c08480941ccbb1d7c2b9c8104a0bd53cf8b061d11997c/bionty-2.5.0-py3-none-any.whl", hash = "sha256:17bfb7bda7ebc0b427ea4512e79ed8c4c3a1952021054f44b002d1b7f7068305", size = 85568, upload-time = "2026-09-15T07:22:39.456Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/ba/4188c34d6aba7ce87544e75a985353886943379ba2c9cc2204772c2f0f98/bionty-2.5.2-py3-none-any.whl", hash = "sha256:cff359c1ef55322919bf42381de3b61132ac007d0a88b6906a885c7b28980c84", size = 87159, upload-time = "2026-10-03T06:15:35.059Z" },
 ]
 
 [[package]]
@@ -1095,43 +1101,33 @@ wheels = [
 
 [[package]]
 name = "lamin-cli"
-version = "1.19.3"
+version = "1.22.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
+    { name = "lamindb-core" },
     { name = "rich-click" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b6/9b/e94dd8cf6afd886cda9458d18a63c4c6a2b9579a94860530f01f2af31829/lamin_cli-1.19.3.tar.gz", hash = "sha256:7939250f48e043df588a0b6bc201cf6a4ed89d41463ec266d7fa47d4b49cbbd1", size = 123080, upload-time = "2026-08-25T08:48:15.088Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ce/73/42210c9c800dad564135f783aef039b3fbef83b828380b077c9093ec2a64/lamin_cli-1.22.0.tar.gz", hash = "sha256:856dc463d3748e74815e5f505b8635d6a14c922053912bd0ed096eb738d4bb2b", size = 183551, upload-time = "2026-10-27T12:48:03.811Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/70/70/5600294f142bc8a29e88f03401d5140bce7e972f5fd5cfe25008e63c8cfb/lamin_cli-1.19.3-py2.py3-none-any.whl", hash = "sha256:f58792bf98dda7b5f6447c12b8d4b99d374382c0bdaefb09e14ea94a5a4ee798", size = 97432, upload-time = "2026-08-25T08:48:13.484Z" },
-]
-
-[[package]]
-name = "lamin-utils"
-version = "0.16.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4c/83/a9c69232d150341273892395a3889640144dc46c4642c9c44bd47f8885fe/lamin_utils-0.16.4.tar.gz", hash = "sha256:4bf183e011c12a0f2802229d45e8c4057d7d4cf4e41de0a153bc85e845a68f36", size = 35187, upload-time = "2026-02-26T07:51:33.988Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0a/d8/dd0d00f0171b7744b19e7eae5ebbbb73058f5953e74ae83444e009d24da5/lamin_utils-0.16.4-py2.py3-none-any.whl", hash = "sha256:b93477a3a12ed5591dcdbe3498997f81f2ea024d99710a93d0b7ee4208011348", size = 27152, upload-time = "2026-02-26T07:51:32.322Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/21/9c0210b5b17522760537447bb8101014bc79c79d2b7d173976963513f617/lamin_cli-1.22.0-py2.py3-none-any.whl", hash = "sha256:1d7c4bd976419d7d4ce644f6fb0f8281f4bd79ab5c22fcad2a84cfa61cc43a5c", size = 139515, upload-time = "2026-10-27T12:48:02.01Z" },
 ]
 
 [[package]]
 name = "lamindb-core"
-version = "2.10.0"
+version = "2.12.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "lamin-cli" },
-    { name = "lamin-utils" },
     { name = "lamindb-setup", extra = ["aws"] },
-    { name = "psycopg2-binary" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b0/a7/5c89694bd53c8468d88509895e7cb845677632c184b9e59feb284c177692/lamindb_core-2.10.0.tar.gz", hash = "sha256:6e96e90dde1575ae6c14caae1dafe2808bc7fe8acb57bb5b5b5591b7523afbf2", size = 664221, upload-time = "2026-08-26T07:21:29.594Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/be/79/272543bca0cc474fd41a67112c941bd29834b784b87b5ef6a451c00f3af6/lamindb_core-2.12.2.tar.gz", hash = "sha256:e51216487a47168034bcf4de09c00aaeaebb9b5d58c0c240f1e48c1723a5c1bd", size = 1005351, upload-time = "2026-10-31T06:34:28.55Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/53/5fd1efbb2b1bfc0620605632a05fa4eda3426cc9104ba850be4951a52b71/lamindb_core-2.10.0-py3-none-any.whl", hash = "sha256:efbadcef654e03aa854c5e67c04c30ab7a4f85aafdc866fd931351c0683d5535", size = 471658, upload-time = "2026-08-26T07:21:23.243Z" },
+    { url = "https://files.pythonhosted.org/packages/b8/f2/f7e294d4e1fcf8a2acc5fed593d5ff62f6715a2874b0962d279b2a462581/lamindb_core-2.12.2-py3-none-any.whl", hash = "sha256:4043273a4ffffae67e1c9a70e074de7f0d84511008daa5a1bb2d320959b74b61", size = 705359, upload-time = "2026-10-31T06:34:25.977Z" },
 ]
 
 [[package]]
 name = "lamindb-setup"
-version = "1.25.7"
+version = "1.28.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "botocore" },
@@ -1139,21 +1135,20 @@ dependencies = [
     { name = "django" },
     { name = "django-pgtrigger" },
     { name = "httpx-retries" },
-    { name = "lamin-utils" },
     { name = "packaging" },
     { name = "platformdirs" },
     { name = "psutil" },
-    { name = "pydantic-settings" },
+    { name = "psycopg2-binary" },
+    { name = "pydantic" },
     { name = "pyjwt" },
     { name = "python-dotenv" },
-    { name = "requests" },
     { name = "supabase" },
     { name = "universal-pathlib" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3e/3a/38613c140c206b95bbcf949a0d6f67dd4e6b778a9421ec046df8e8430601/lamindb_setup-1.25.7.tar.gz", hash = "sha256:54017f07600ee7b6273a19417f9c117dfcbc7a03e9e56fdb35e6c99bcb9272c6", size = 257481, upload-time = "2026-08-25T10:10:18.185Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b5/4f/349e2e22d657b634b1b8a3711e5d859081b3aea331dab59d2d21ef8a2a32/lamindb_setup-1.28.0.tar.gz", hash = "sha256:7a4098914434be0399282cfdc2ebe5c82405c06eb5688cd7c39d9645a40df382", size = 273290, upload-time = "2026-10-27T12:52:11.926Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/68/07/660d0b382cb73d487a88d97abfbcf0ec4e8f6a124d37ef95cea6ebeaef24/lamindb_setup-1.25.7-py3-none-any.whl", hash = "sha256:a3be45a012bb9bc8db9adeb486b92022a5b25836f3f9e2e1f7e4671385ec6734", size = 200464, upload-time = "2026-08-25T10:10:15.863Z" },
+    { url = "https://files.pythonhosted.org/packages/22/51/4794662fa614bc27a6e02bd507e6d6302de3dfc8e94e1dde9cb0c8ac24ba/lamindb_setup-1.28.0-py3-none-any.whl", hash = "sha256:03daea4e9e55e1a51f61d9d70c65f2d54927a5887f5cafbf278d737b45870de4", size = 213777, upload-time = "2026-10-27T12:52:09.439Z" },
 ]
 
 [package.optional-dependencies]
@@ -1723,15 +1718,15 @@ wheels = [
 
 [[package]]
 name = "pertdb"
-version = "2.2.0"
+version = "2.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bionty" },
     { name = "lamindb-core" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e8/6f/932b0eaf1257444798f75a26f795214ec44ac9a8b5c627b549153acfd6b3/pertdb-2.2.0.tar.gz", hash = "sha256:9280ac66f36c2602fc1611a8d26c1ad535f9ccceb96f57717c620c6e2c704e20", size = 17396, upload-time = "2026-03-18T16:52:07.763Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/57/e9/dbb6001058b3ed9e3d6115c3785c77665b8ce9b0b3de7cad2075efe0db45/pertdb-2.2.1.tar.gz", hash = "sha256:c40248ee833c49a3c2184a44a83fb38fdfc742a3944604af3fbad337513f1e5c", size = 17726, upload-time = "2026-10-03T06:19:58.862Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/33/08/84721f8969ffa9be2910252ba0aa4caefa6be4e2eee4bf485b202dbc1bf0/pertdb-2.2.0-py2.py3-none-any.whl", hash = "sha256:05f1a84260a06ce143c7e23f9aaac84dc42fe05a3a48f071ec8d2f15706e7075", size = 11738, upload-time = "2026-03-18T16:52:06.457Z" },
+    { url = "https://files.pythonhosted.org/packages/19/4f/109cafb5d0207b02511b33b6e295541c4f49ef1f6cd2b70a5e72867c6900/pertdb-2.2.1-py2.py3-none-any.whl", hash = "sha256:79801d2ddd776b8d70ed7dfacfe97089913541180747422d79a73f275dbc0f7d", size = 11763, upload-time = "2026-10-03T06:19:57.347Z" },
 ]
 
 [[package]]
@@ -2127,20 +2122,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/85/4c/9c4e2eff5ab28816b5ab3d615d193294f80a945671cb4e2daa16cd0dd6c8/pydantic_core-2.50.5-pp311-pypy311_pp80-macosx_11_0_arm64.whl", hash = "sha256:ef461e9299ae665fab67c6f054847178b8fd510da10b4ef745a074b922efbf0a", size = 2091110, upload-time = "2026-11-19T12:56:34.328Z" },
     { url = "https://files.pythonhosted.org/packages/a5/38/f0790736e0baf5307b473d123555af947d9bedec509726db5e670c09cd76/pydantic_core-2.50.5-pp311-pypy311_pp80-manylinux_2_28_x86_64.whl", hash = "sha256:1f22c36d952f33bac936273ca0be115693a1d7c1c9496ca7d699e6a338656d6e", size = 2282074, upload-time = "2026-11-19T12:56:35.597Z" },
     { url = "https://files.pythonhosted.org/packages/78/85/8c9120a1910ace8990fdfecbf9beb785e7d642fff94281df2df2b5735a16/pydantic_core-2.50.5-pp311-pypy311_pp80-win_amd64.whl", hash = "sha256:b6f48c4bf1c77ace644b125f168418438fbc9b8e4c3b290915cc7d055d83c8b1", size = 2339507, upload-time = "2026-11-19T12:56:36.826Z" },
-]
-
-[[package]]
-name = "pydantic-settings"
-version = "2.14.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pydantic" },
-    { name = "python-dotenv" },
-    { name = "typing-inspection" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/5c/b5/8f48e906c3e0205276e8bd8cb7512217a87b2685304d64be27cad5b3019f/pydantic_settings-2.14.2.tar.gz", hash = "sha256:c19dd64b19097f1de80184f0cc7b0272a13ae6e170cbf240a3e27e381ed14a5f", size = 237700, upload-time = "2026-06-19T13:44:56.324Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/c1/6e422f34e569cf8e18df68d1939c81c099d2b61e4f7d9621c8a77560799c/pydantic_settings-2.14.2-py3-none-any.whl", hash = "sha256:a20c97b37910b6550d5ea50fbcc2d4187defe58cd57070b73863d069419c9440", size = 61715, upload-time = "2026-06-19T13:44:55.02Z" },
 ]
 
 [[package]]
