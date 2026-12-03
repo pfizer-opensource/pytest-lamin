@@ -1,0 +1,35 @@
+version: 2
+updates:
+  # Open a PR as soon as a new lamindb-core (or lamindb module) release is out.
+  # The PR only bumps uv.lock, so the whole test matrix runs against the new
+  # release before it is merged.
+  - package-ecosystem: uv
+    directory: /
+    # Setting `target-branch` (even to the default branch) keeps `allow` and
+    # `groups` below from applying to Dependabot security updates, which keep
+    # covering all dependencies.
+    target-branch: main
+    schedule:
+      interval: weekly
+    # these dependencies are intentionally unpinned in pyproject.toml
+    versioning-strategy: lockfile-only
+    allow:
+      - dependency-name: "lamin*"
+      - dependency-name: bionty
+      - dependency-name: pertdb
+    groups:
+      lamindb:
+        patterns:
+          - "lamin*"
+          - bionty
+          - pertdb
+
+  # keep the GitHub Actions of the workflows up to date
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"

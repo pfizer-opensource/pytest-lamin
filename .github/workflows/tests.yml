@@ -1,0 +1,123 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  FORCE_COLOR: "1"
+  # fail fast when a dependency has no wheel for a job's Python or platform
+  # (e.g. a stale uv.lock on a new Python) instead of compiling it from source
+  # until the job times out; the project itself is still built
+  UV_NO_BUILD: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: tests (${{ matrix.python-version }}${{ matrix.lamindb != 'locked' && format(', lamindb-core {0}', matrix.lamindb) || '' }}${{ matrix.os != 'ubuntu-latest' && format(', {0}', matrix.os) || '' }})
+    timeout-minutes: 10
+    runs-on: ${{ matrix.os }}
+    env:
+      # without this, uv uses the version from .python-version instead
+      UV_PYTHON: ${{ matrix.python-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+        python-version:
+          - "3.11"
+          - "3.12"
+          - "3.13"
+          - "3.14"
+          - "3.15"
+        lamindb:
+          - locked
+        include:
+          # test against the oldest supported releases of lamindb-core, its
+          # modules and pytest, see OLDEST_SUPPORTED in the Justfile
+          - os: ubuntu-latest
+            python-version: "3.11"
+            lamindb: oldest
+          # test against the newest lamindb-core release instead of uv.lock,
+          # so that breaking upstream releases show up on every PR
+          - os: ubuntu-latest
+            python-version: "3.15"
+            lamindb: latest
+          # the plugin supports Linux and macOS
+          - os: macos-latest
+            python-version: "3.14"
+            lamindb: locked
+
+    steps:
+    - name: Check out the repository
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    # versions are pinned so CI tooling can't change underneath us; bump manually
+    - name: Install just and uv and pre-commit
+      run: |
+          python -m pip install rust-just==1.58.0 uv==0.13.10 pre-commit==4.6.2
+
+    - name: Install dependencies
+      run:
+        just install
+
+    - name: Downgrade lamindb to the oldest supported release
+      if: matrix.lamindb == 'oldest'
+      run:
+        just downgrade-lamindb
+
+    - name: Update lamindb to the newest release
+      if: matrix.lamindb == 'latest'
+      run:
+        just update-lamindb
+
+    - name: Cache LaminDB databases for tests
+      uses: actions/cache@v6
+      with:
+        path: .pytest_lamin/cache
+        key: ${{ runner.os }}-${{ matrix.python-version }}-${{ matrix.lamindb }}-lamindb-${{ hashFiles('uv.lock') }}
+
+    - name: Lint code and check dependencies
+      run:
+        just check-all
+
+  docs:
+    name: docs
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check out the repository
+      uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.12"
+
+    # versions are pinned so CI tooling can't change underneath us; bump manually
+    - name: Install just and uv
+      run: |
+          python -m pip install rust-just==1.58.0 uv==0.13.10
+
+    - name: Build the documentation
+      run:
+        just docs-build

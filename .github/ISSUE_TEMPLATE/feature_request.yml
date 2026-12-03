@@ -1,0 +1,31 @@
+name: 🚀 pytest-lamin Feature request
+description: 'Suggest a new feature for pytest-lamin'
+labels: ["enhancement 🚀"]
+
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for contributing to pytest-lamin! ✊
+
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Initial Checks
+      description: |
+        Just a few checks to make sure you need to create a feature request.
+      options:
+        - label: I have read and followed [the docs](https://pfizer-opensource.github.io/pytest-lamin/) and still think this feature is missing
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: |
+        Please give as much detail as possible about the feature you would like to suggest. 🙏
+
+        You might like to add:
+        * A demo of how code might look when using the feature
+        * Your use case(s) for the feature
+    validations:
+      required: true

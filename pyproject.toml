@@ -1,0 +1,129 @@
+[build-system]
+requires = ["setuptools>=77", "setuptools_scm[toml]>=8.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-lamin"
+description = "A pytest plugin for making lamindb tests easier"
+dynamic = ["version"]
+authors = [
+    { name = "Andreas Poehlmann", email = "ap--@users.noreply.github.com" },
+]
+maintainers = [
+    { name = "Andreas Poehlmann", email = "ap--@users.noreply.github.com" },
+]
+requires-python = ">=3.11.4"
+license = "Apache-2.0"
+dependencies = [
+    "pytest>=8.0",
+    "lamindb-setup>=1.23.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Operating System :: POSIX",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+keywords = [
+    "pytest",
+    "pytest-plugin",
+    "lamindb",
+    "lamin",
+    "testing",
+    "fixtures",
+    "bionty",
+    "pertdb",
+    "bioinformatics",
+]
+license-files = [
+    "LICENSE"
+]
+
+[project.urls]
+Homepage = "https://github.com/pfizer-opensource/pytest-lamin"
+Documentation = "https://pfizer-opensource.github.io/pytest-lamin/"
+Source = "https://github.com/pfizer-opensource/pytest-lamin"
+Changelog = "https://github.com/pfizer-opensource/pytest-lamin/blob/main/CHANGELOG.md"
+Issues = "https://github.com/pfizer-opensource/pytest-lamin/issues"
+
+[project.entry-points."pytest11"]
+"pytest_lamin.plugin" = "pytest_lamin.plugin"
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[dependency-groups]
+dev = [
+    "lamindb-core",
+    "bionty",
+    "pertdb",
+    "numpy",  # bug in lamindb-core ...
+    "pandas",  # bug in bionty ...
+    "pytest",
+    "pytest-xdist",
+    "coverage",
+]
+docs = [
+    "sphinx",
+    "sphinx-autobuild",
+    "myst-parser",
+    "furo",
+]
+
+[tool.uv]
+default-groups = ["dev", "docs"]
+prerelease = "disallow"
+prerelease-package = { sphinx-basic-ng = "if-necessary" }
+
+[tool.ruff]
+exclude = ["src/pytest_lamin/_version.py"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]
+
+[tool.coverage.run]
+branch = true
+parallel = true
+source = ["pytest_lamin", "tests"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.setuptools_scm]
+version_file = "src/pytest_lamin/_version.py"
+version_scheme = "post-release"
+
+[tool.pytest.ini_options]
+addopts = [
+    "-v",
+    "-ra",
+]
+filterwarnings = [
+    "ignore:The 'timeout' parameter is deprecated.*:DeprecationWarning:supabase",
+    "ignore:The 'verify' parameter is deprecated.*:DeprecationWarning:supabase",
+]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+exclude = '^(build|dist|\.mypy_cache|\.venv|\.idea|\.vscode|\.git|\.env|\.gitignore|\.pre-commit-config\.yaml|\.python-version|Dockerfile|Dockerfile\.lambda|MANIFEST\.in|README\.md|tf)'
