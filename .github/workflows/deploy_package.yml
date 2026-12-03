@@ -1,0 +1,62 @@
+name: Build and Deploy Python Package
+
+on:
+  release:
+    types: [published]
+  # builds the distributions without publishing them
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # setuptools-scm derives the version from the git tags
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # versions are pinned so CI tooling can't change underneath us; bump manually
+      - name: Install build
+        run: python -m pip install build==1.6.1
+
+      - name: Build a binary wheel and a source tarball
+        run: python -m build .
+
+      - name: Upload the distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    # only publish releases, not manual runs from an arbitrary ref
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/pytest-lamin
+    permissions:
+      # trusted publishing to PyPI
+      id-token: write
+    steps:
+      - name: Download the distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

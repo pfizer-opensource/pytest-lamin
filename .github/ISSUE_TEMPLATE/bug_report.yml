@@ -1,0 +1,49 @@
+name: 🐛 pytest-lamin Bug
+description: Report a bug or unexpected behavior in pytest-lamin
+labels: ["bug 🐛"]
+
+body:
+  - type: markdown
+    attributes:
+      value:  Thank you for contributing to pytest-lamin! ✊
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: |
+        Please explain what you're seeing and what you would expect to see.
+
+        Please provide as much detail as possible to make understanding and solving your problem as soon as possible. 🙏
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example Code
+      description: >
+        If applicable, please add a self-contained,
+        [minimal, reproducible, example](https://stackoverflow.com/help/minimal-reproducible-example)
+        demonstrating the bug.
+
+      placeholder: |
+        import pytest_lamin
+
+        ...
+      render: Python
+
+  - type: textarea
+    id: version
+    attributes:
+      label: Versions
+      description: |
+        Which versions of Python, pytest-lamin, pytest, lamindb-core (or lamindb), lamindb-setup and, if you use them,
+        bionty and pertdb are you using, and which operating system?
+      placeholder: |
+        Output of, for example:
+        python --version
+        uv pip list | grep -Ei 'pytest|lamin|bionty|pertdb'
+      render: Text
+    validations:
+      required: true

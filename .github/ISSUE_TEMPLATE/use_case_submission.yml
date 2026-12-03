@@ -1,0 +1,21 @@
+name: 🤷 pytest-lamin Use Case Submission
+description: 'Submit your use case for pytest-lamin'
+labels: ["use case 🤷"]
+
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for submitting your use case to pytest-lamin! ✊
+
+  - type: textarea
+    id: description
+    attributes:
+      label: My use case
+      description: |
+        Please give as much detail as possible about how you would want to use pytest-lamin. 🙏
+
+        You might like to add:
+        * A description of the problem you are trying to solve
+        * An example of how the code would look for solving your use case
+    validations:
+      required: true
