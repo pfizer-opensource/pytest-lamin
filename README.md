@@ -1,6 +1,6 @@
 # pytest-lamin
 
-<img src="https://raw.githubusercontent.com/pfizer-opensource/pytest-lamin/main/docs/assets/pytest-lamin-logo.png" alt="pytest-lamin logo" width="200" height="200">
+<img src="docs/assets/pytest-lamin-logo.png" alt="pytest-lamin logo" width="200" height="200">
 
 [![Tests](https://github.com/pfizer-opensource/pytest-lamin/actions/workflows/tests.yml/badge.svg)](https://github.com/pfizer-opensource/pytest-lamin/actions/workflows/tests.yml)
 [![Docs](https://img.shields.io/badge/docs-online-green)](https://pfizer-opensource.github.io/pytest-lamin/)
