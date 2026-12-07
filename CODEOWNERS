@@ -1,2 +1,4 @@
 # global code owners
-*       @ap--
+*        @ap-- @jorenretel
+/src/    @ap--
+/tests/  @ap--
